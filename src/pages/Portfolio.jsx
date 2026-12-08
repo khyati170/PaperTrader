@@ -8,6 +8,8 @@ import {
 } from "recharts";
 import { Link } from "react-router-dom";
 import { getStocks } from "../data/stocks";
+import { getMetrics } from "../data/stockExtras";
+import { getSignal } from "../utils/signals";
 import "./Portfolio.css";
 import MarketStatusBanner from "../components/MarketStatusBanner";
 import TradeModal from "../components/TradeModal";
@@ -39,6 +41,8 @@ function Portfolio({
   const [showSuccess, setShowSuccess] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [showHistory, setShowHistory] = useState(false);
+  const [ranges, setRanges] = useState({}); // 52-week low/high per symbol
+  const [priceInfo, setPriceInfo] = useState({ isStale: false, noData: false, fetchedAt: null });
 
   // Fetch stock data
   useEffect(() => {
@@ -49,6 +53,11 @@ function Portfolio({
         if (!isMounted) return;
 
         setStocks(result?.stocks || []);
+        setPriceInfo({
+        isStale: !!result?.isStale,
+        noData: !!result?.noData,
+        fetchedAt: result?.fetchedAt ?? null,
+      });
         setIsLoading(false);
       })
       .catch(() => {
@@ -61,6 +70,31 @@ function Portfolio({
       isMounted = false;
     };
   }, []);
+
+  // Load the 52-week range for each stock you hold (cached for a day)
+  const symbolsKey = Object.keys(holdings || {}).join(",");
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadRanges() {
+      for (const symbol of symbolsKey.split(",").filter(Boolean)) {
+        const metrics = await getMetrics(symbol);
+        if (cancelled) return;
+        if (metrics) {
+          setRanges((previous) => ({
+            ...previous,
+            [symbol]: { low52: metrics.low52, high52: metrics.high52 },
+          }));
+        }
+      }
+    }
+
+    loadRanges();
+    return () => {
+      cancelled = true;
+    };
+  }, [symbolsKey]);
 
   // Hide success message after 2.5 seconds
   useEffect(() => {
@@ -112,6 +146,12 @@ function Portfolio({
         currentValue,
         gain,
         gainPercent,
+        signal: getSignal({
+          gainPercent,
+          currentPrice,
+          low52: ranges[symbol]?.low52,
+          high52: ranges[symbol]?.high52,
+        }),
       };
     })
     .filter(Boolean);
@@ -244,6 +284,17 @@ function Portfolio({
       <h1 className="page-title">Portfolio</h1>
 
       <MarketStatusBanner />
+      {priceInfo.noData && (
+  <p className="price-notice">
+    Live prices are unavailable right now, so profit/loss is shown at your buy price.
+  </p>
+)}
+{priceInfo.isStale && !priceInfo.noData && (
+  <p className="price-notice">
+    Showing the last known prices from{" "}
+    {new Date(priceInfo.fetchedAt).toLocaleTimeString()}.
+  </p>
+)}
 
       {/* Portfolio summary */}
       <div className="portfolio-summary">
@@ -434,6 +485,7 @@ function Portfolio({
                 <th>Current Price</th>
                 <th>Current Value</th>
                 <th>Gain / Loss</th>
+                <th>Signal</th>
                 <th>Sell</th>
               </tr>
             </thead>
@@ -469,6 +521,17 @@ function Portfolio({
                     {holding.gainPercent.toFixed(1)}%)
                   </td>
 
+                  <td className="signal-cell">
+                    <span
+                      className={`signal-badge signal-${holding.signal.type}`}
+                    >
+                      {holding.signal.label}
+                    </span>
+                    <span className="signal-reason">
+                      {holding.signal.reason}
+                    </span>
+                  </td>
+
                   <td>
                     <div className="sell-cell">
                       <button
@@ -487,6 +550,14 @@ function Portfolio({
             </tbody>
           </table>
         </div>
+      )}
+
+      {enrichedHoldings.length > 0 && (
+        <p className="signal-note">
+          Signals are simple rules, not advice: "Consider selling" when a stock
+          is up 25% or more since you bought it, and "Good entry" when its price
+          is in the bottom quarter of its 52-week range.
+        </p>
       )}
 
       {/* Transaction history heading */}

@@ -313,3 +313,62 @@
 .history-arrow.open {
   transform: rotate(180deg);
 }
+
+/* ---------- Buy/Sell signals ---------- */
+.signal-cell {
+  min-width: 170px;
+}
+
+.signal-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.signal-reason {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--color-eyebrow);
+}
+
+.signal-buy {
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  color: var(--color-accent);
+}
+
+.signal-sell {
+  background: color-mix(in srgb, #b7791f 18%, transparent);
+  color: #8a5a00;
+}
+
+[data-theme="dark"] .signal-sell {
+  color: #f2b544;
+}
+
+.signal-watch {
+  background: color-mix(in srgb, var(--color-loss) 14%, transparent);
+  color: var(--color-loss);
+}
+
+.signal-hold {
+  background: color-mix(in srgb, var(--color-eyebrow) 16%, transparent);
+  color: var(--color-eyebrow);
+}
+
+.signal-note {
+  margin: 12px 0 32px;
+  font-size: 0.78rem;
+  color: var(--color-eyebrow);
+}
+.price-notice {
+  background: var(--color-bg-alt);
+  color: var(--color-loss);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+}
