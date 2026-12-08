@@ -48,6 +48,92 @@
         "AAPL",
         "MSFT"
       ]
+    },
+    {
+      "id": "demo@papertrader.com",
+      "balance": 39866.71,
+      "holdings": {
+        "AMZN": {
+          "quantity": 15,
+          "avgBuyPrice": 252.0566666666667,
+          "buyDate": "2026-09-14",
+          "name": "Amazon"
+        },
+        "AAPL": {
+          "quantity": 14,
+          "avgBuyPrice": 331.34,
+          "buyDate": "2026-09-15",
+          "name": "Apple"
+        },
+        "NFLX": {
+          "quantity": 12,
+          "avgBuyPrice": 80.32,
+          "buyDate": "2026-09-14",
+          "name": "Netflix"
+        },
+        "TSLA": {
+          "quantity": 2,
+          "avgBuyPrice": 374.92,
+          "buyDate": "2026-10-27"
+        }
+      },
+      "transactions": [
+        {
+          "id": "1794072730849-rtqyj2",
+          "type": "BUY",
+          "symbol": "TSLA",
+          "quantity": 1,
+          "price": 358.22,
+          "total": 358.22,
+          "date": "2026-11-07T17:32:10.849Z"
+        },
+        {
+          "id": "1793103049810-6j08ge",
+          "type": "BUY",
+          "symbol": "TSLA",
+          "quantity": 1,
+          "price": 391.62,
+          "total": 391.62,
+          "date": "2026-10-27T12:10:49.810Z"
+        },
+        {
+          "id": "1793103029710-bs3aef",
+          "type": "BUY",
+          "symbol": "AMZN",
+          "quantity": 5,
+          "price": 249.09,
+          "total": 1245.45,
+          "date": "2026-10-27T12:10:29.710Z"
+        },
+        {
+          "id": "1793102925666-3nre5p",
+          "type": "BUY",
+          "symbol": "AMZN",
+          "quantity": 10,
+          "price": 253.54,
+          "total": 2535.4,
+          "date": "2026-09-14"
+        },
+        {
+          "id": "1793102925666-qd2txc",
+          "type": "BUY",
+          "symbol": "AAPL",
+          "quantity": 14,
+          "price": 331.34,
+          "total": 4638.759999999999,
+          "date": "2026-09-15"
+        },
+        {
+          "id": "1793102925666-xf4lzy",
+          "type": "BUY",
+          "symbol": "NFLX",
+          "quantity": 12,
+          "price": 80.32,
+          "total": 963.8399999999999,
+          "date": "2026-09-14"
+        }
+      ],
+      "watchlist": []
     }
   ]
 }
