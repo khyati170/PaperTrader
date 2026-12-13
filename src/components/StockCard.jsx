@@ -1,5 +1,6 @@
 
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { usePriceFlash } from "../hooks/animations";
 
 const W = 200;
@@ -48,6 +49,7 @@ export default function StockCard({
   const isUp = change >= 0;
   const showChart = view === "chart";
   const flash = usePriceFlash(price);
+  const navigate = useNavigate();
   const [hover, setHover] = useState(null);
 
   const chart = useMemo(() => {
@@ -80,9 +82,9 @@ export default function StockCard({
   const rangePct =
     hp > lp
       ? Math.min(
-          100,
-          Math.max(0, ((price - lp) / (hp - lp)) * 100)
-        )
+        100,
+        Math.max(0, ((price - lp) / (hp - lp)) * 100)
+      )
       : 50;
 
   const handleMove = (e) => {
@@ -95,7 +97,7 @@ export default function StockCard({
 
     const idx = Math.round(
       Math.min(1, Math.max(0, ratio)) *
-        (history.length - 1)
+      (history.length - 1)
     );
 
     setHover(idx);
@@ -120,14 +122,16 @@ export default function StockCard({
       ? "—"
       : `${currency}${Number(v).toFixed(2)}`;
 
-  const handleViewStock = () => {
-    window.location.href = `/stock/${symbol}`;
+  const handleViewStock = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    navigate(`/stock/${symbol}`);
   };
 
   const handleWatchlist = (e) => {
-  e.stopPropagation();
-  onWatchlistClick?.(e);
-};
+    e.stopPropagation();
+    onWatchlistClick?.(e);
+  };
 
   return (
     <div className="stock-card">
@@ -140,9 +144,8 @@ export default function StockCard({
         </div>
 
         <button
-          className={`sc-star ${
-            isWatchlisted ? "active" : ""
-          }`}
+          className={`sc-star ${isWatchlisted ? "active" : ""
+            }`}
           onClick={handleWatchlist}
           aria-label={
             isWatchlisted
@@ -161,9 +164,8 @@ export default function StockCard({
         </span>
 
         <span
-          className={`sc-pill ${
-            isUp ? "up" : "down"
-          }`}
+          className={`sc-pill ${isUp ? "up" : "down"
+            }`}
         >
           {isUp ? "▲" : "▼"}{" "}
           {isUp ? "+" : ""}
@@ -177,9 +179,8 @@ export default function StockCard({
         {showChart ? (
           <>
             <div
-              className={`sc-chart ${
-                isUp ? "up" : "down"
-              }`}
+              className={`sc-chart ${isUp ? "up" : "down"
+                }`}
               onMouseMove={handleMove}
               onMouseLeave={() => setHover(null)}
             >
@@ -238,12 +239,10 @@ export default function StockCard({
                     <span
                       className="sc-dot live"
                       style={{
-                        left: `${
-                          (last.x / W) * 100
-                        }%`,
-                        top: `${
-                          (last.y / H) * 100
-                        }%`,
+                        left: `${(last.x / W) * 100
+                          }%`,
+                        top: `${(last.y / H) * 100
+                          }%`,
                       }}
                     />
                   )}
@@ -253,21 +252,18 @@ export default function StockCard({
                       <span
                         className="sc-hline"
                         style={{
-                          left: `${
-                            (active.x / W) * 100
-                          }%`,
+                          left: `${(active.x / W) * 100
+                            }%`,
                         }}
                       />
 
                       <span
                         className="sc-dot"
                         style={{
-                          left: `${
-                            (active.x / W) * 100
-                          }%`,
-                          top: `${
-                            (active.y / H) * 100
-                          }%`,
+                          left: `${(active.x / W) * 100
+                            }%`,
+                          top: `${(active.y / H) * 100
+                            }%`,
                         }}
                       />
 
@@ -350,9 +346,8 @@ export default function StockCard({
         </button>
 
         <button
-          className={`watchlist-btn ${
-            isWatchlisted ? "added" : ""
-          }`}
+          className={`watchlist-btn ${isWatchlisted ? "added" : ""
+            }`}
           onClick={handleWatchlist}
         >
           {isWatchlisted

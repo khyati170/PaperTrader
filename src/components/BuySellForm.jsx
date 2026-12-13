@@ -34,7 +34,6 @@ function BuySellForm({ stock, ownedShares, balance, avgBuyPrice = 0, onBuy, onSe
     const proceeds = sellQty * price;
     const saleProfit = (price - avgBuyPrice) * sellQty;
 
-    // +/- buttons: 0 aur max ke beech rakho
     const stepQuantity = (current, delta, max, setter, clearError) => {
         const next = Math.max(0, Math.min(max, (Number(current) || 0) + delta));
         setter(next === 0 ? "" : String(next));

@@ -7,6 +7,7 @@ import { isMarketOpen } from "./config/marketConfig.js";
 import TradeModal from "./components/TradeModal.jsx";
 import "./stockDetail.css";
 
+
 const POLL_MS = 30000;
 const MAX_POINTS = 60;
 
@@ -248,6 +249,8 @@ function StockDetail({
     const similar = (peers || []).filter((s) => knownSymbols.has(s)).slice(0, 6);
 
     return (
+        
+        
         <main className="stock-detail">
             {showSuccess && (
                 <div className="success-overlay">

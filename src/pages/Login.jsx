@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { demoAccount } from "../data/demoAccount";
 import { useToast } from "../context/ToastContext";
 import FormField from "../components/FormField";
+import { api } from "../api/api";
 
 const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -70,7 +71,6 @@ function Login({ onLogin }) {
 
     const redirectTo = location.state?.from?.pathname || "/market";
 
-    // Agar user pehle se /login par ho aur link dobara dabaye, tab bhi tab badal jaye
     useEffect(() => {
         setMode(modeFromUrl(location.search));
         setErrors({});
@@ -93,69 +93,76 @@ function Login({ onLogin }) {
         setFormError("");
     };
 
-    const completeLogin = (user, isNewUser = false) => {
-        const saved = isNewUser ? null : getSavedBalance(user.email);
-
-        onLogin({
-            name: user.name,
-            email: user.email,
-            balance: user.balance ?? 50000,
-            holdings: user.holdings ?? [],
-            isDemo: user.isDemo ?? false,
-        });
-
-        let message;
-        if (isNewUser) {
-            message = `Welcome, ${user.name}! $50,000 virtual cash has been added to your wallet.`;
-        } else if (saved !== null) {
-            message = `You are successfully logged in, ${user.name}! Your wallet balance is ${formatMoney(saved)}.`;
-        } else if (user.isDemo) {
-            message = `Welcome, ${user.name}! Your demo portfolio is ready.`;
-        } else {
-            message = `You are successfully logged in, ${user.name}!`;
+    const completeLogin = async (user, isNewUser = false) => {
+        try {
+            await onLogin({
+                name: user.name,
+                email: user.email,
+                balance: user.balance ?? 50000,
+                holdings: user.holdings ?? [],
+                isDemo: user.isDemo ?? false,
+            });
+        } catch {
+            showToast("Server se connect nahi ho paya. json-server chalu hai?", "error");
+            return;
         }
+
+        const message = isNewUser
+            ? `Welcome, ${user.name}! $50,000 virtual cash has been added to your wallet.`
+            : user.isDemo
+                ? `Welcome, ${user.name}! Your demo portfolio is ready.`
+                : `You are successfully logged in, ${user.name}!`;
 
         showToast(message, "success");
         navigate(redirectTo, { replace: true });
     };
 
-    const handleSignup = (e) => {
+    const handleSignup = async (e) => {
         e.preventDefault();
         const found = validateSignup(signup);
         setErrors(found);
         if (Object.keys(found).length > 0) return;
 
-        const users = getUsers();
-        const exists = users.some((u) => u.email === signup.email || u.phone === signup.phone);
-        if (exists) {
-            showToast("An account with this email or phone already exists. Please log in.", "error");
-            switchMode("login");
-            return;
+        try {
+            const byEmail = await api.get(`/users?email=${encodeURIComponent(signup.email)}`);
+            const byPhone = await api.get(`/users?phone=${signup.phone}`);
+            if (byEmail.length || byPhone.length) {
+                showToast("An account with this email or phone already exists. Please log in.", "error");
+                switchMode("login");
+                return;
+            }
+            const newUser = {
+                name: signup.name.trim(), age: signup.age, phone: signup.phone,
+                email: signup.email, password: signup.password,
+            };
+            await api.post("/users", newUser);
+            await completeLogin(newUser, true);
+        } catch {
+            showToast("Couldn't connect to the server. Please make sure json-server is running.", "error");
         }
-
-        const newUser = {
-            name: signup.name.trim(), age: signup.age, phone: signup.phone,
-            email: signup.email, password: signup.password,
-        };
-        saveUsers([...users, newUser]);
-        completeLogin(newUser, true);
     };
 
-    const handleLoginSubmit = (e) => {
+    const handleLoginSubmit = async (e) => {
         e.preventDefault();
         const found = validateLogin(login);
         setErrors(found);
         setFormError("");
         if (Object.keys(found).length > 0) return;
 
-        const matched = getUsers().find(
-            (u) => (u.email === login.id || u.phone === login.id) && u.password === login.password
-        );
-        if (!matched) {
-            setFormError("No account found with these details, or the password is incorrect.");
+        try {
+            const field = login.id.includes("@") ? "email" : "phone";
+            const users = await api.get(`/users?${field}=${encodeURIComponent(login.id)}`);
+            const matched = users.find((u) => u.password === login.password);
+            if (!matched) {
+                setFormError("No account found with these details, or the password is incorrect.");
+                return;
+            }
+            await completeLogin(matched);
+        } catch (err) {
+            console.error("LOGIN ERROR:", err);
+            showToast("Couldn't connect to the server. Please make sure json-server is running.", "error");
             return;
         }
-        completeLogin(matched);
     };
 
     return (

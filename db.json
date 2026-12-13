@@ -50,42 +50,16 @@
       ]
     },
     {
-<<<<<<< HEAD
-      "id": "demo@papertrader.com",
-      "balance": 39866.71,
-      "holdings": {
-        "AMZN": {
-          "quantity": 15,
-          "avgBuyPrice": 252.0566666666667,
-          "buyDate": "2026-09-14",
-          "name": "Amazon"
-        },
-        "AAPL": {
-          "quantity": 14,
-          "avgBuyPrice": 331.34,
-          "buyDate": "2026-09-15",
-          "name": "Apple"
-        },
-        "NFLX": {
-          "quantity": 12,
-          "avgBuyPrice": 80.32,
-          "buyDate": "2026-09-14",
-          "name": "Netflix"
-        },
-        "TSLA": {
-          "quantity": 2,
-          "avgBuyPrice": 374.92,
-=======
       "id": "bhut@gmail.com",
-      "balance": 40998.810000000005,
+      "balance": 40244.37,
       "holdings": {
         "AAPL": {
-          "quantity": 6,
-          "avgBuyPrice": 343.91,
+          "quantity": 7,
+          "avgBuyPrice": 343.8985714285714,
           "buyDate": "2026-10-27"
         },
         "AMZN": {
-          "quantity": 5,
+          "quantity": 3,
           "avgBuyPrice": 249.09,
           "buyDate": "2026-10-27"
         },
@@ -100,35 +74,72 @@
           "buyDate": "2026-10-27"
         },
         "JPM": {
-          "quantity": 5,
+          "quantity": 4,
           "avgBuyPrice": 334.04,
->>>>>>> 2ef0206a3b5e4da9b7a2a5a3aff2880aacd0c125
+          "buyDate": "2026-10-27"
+        },
+        "GOOGL": {
+          "quantity": 4,
+          "avgBuyPrice": 316.8,
           "buyDate": "2026-10-27"
         }
       },
       "transactions": [
         {
-<<<<<<< HEAD
-          "id": "1794072730849-rtqyj2",
-          "type": "BUY",
-          "symbol": "TSLA",
+          "id": "1793268075773-l0iz5s",
+          "type": "SELL",
+          "symbol": "AMZN",
           "quantity": 1,
-          "price": 358.22,
-          "total": 358.22,
-          "date": "2026-11-07T17:32:10.849Z"
+          "price": 254.6,
+          "total": 254.6,
+          "date": "2026-10-29T10:01:15.773Z"
         },
         {
-          "id": "1793103049810-6j08ge",
+          "id": "1793268066307-mg5a69",
           "type": "BUY",
-          "symbol": "TSLA",
+          "symbol": "AAPL",
           "quantity": 1,
-          "price": 391.62,
-          "total": 391.62,
-          "date": "2026-10-27T12:10:49.810Z"
+          "price": 343.83,
+          "total": 343.83,
+          "date": "2026-10-29T10:01:06.307Z"
         },
         {
-          "id": "1793103029710-bs3aef",
-=======
+          "id": "1793221873291-ietj13",
+          "type": "SELL",
+          "symbol": "GOOGL",
+          "quantity": 1,
+          "price": 324.89,
+          "total": 324.89,
+          "date": "2026-10-28T21:11:13.291Z"
+        },
+        {
+          "id": "1793221865291-g9bbf3",
+          "type": "SELL",
+          "symbol": "JPM",
+          "quantity": 1,
+          "price": 339.3,
+          "total": 339.3,
+          "date": "2026-10-28T21:11:05.291Z"
+        },
+        {
+          "id": "1793221858357-21544b",
+          "type": "SELL",
+          "symbol": "AMZN",
+          "quantity": 1,
+          "price": 254.6,
+          "total": 254.6,
+          "date": "2026-10-28T21:10:58.357Z"
+        },
+        {
+          "id": "1793104620116-reaqxr",
+          "type": "BUY",
+          "symbol": "GOOGL",
+          "quantity": 5,
+          "price": 316.8,
+          "total": 1584,
+          "date": "2026-10-27T12:37:00.116Z"
+        },
+        {
           "id": "1793102856628-u1rdo4",
           "type": "BUY",
           "symbol": "JPM",
@@ -157,45 +168,11 @@
         },
         {
           "id": "1793102783091-uk38ss",
->>>>>>> 2ef0206a3b5e4da9b7a2a5a3aff2880aacd0c125
           "type": "BUY",
           "symbol": "AMZN",
           "quantity": 5,
           "price": 249.09,
           "total": 1245.45,
-<<<<<<< HEAD
-          "date": "2026-10-27T12:10:29.710Z"
-        },
-        {
-          "id": "1793102925666-3nre5p",
-          "type": "BUY",
-          "symbol": "AMZN",
-          "quantity": 10,
-          "price": 253.54,
-          "total": 2535.4,
-          "date": "2026-09-14"
-        },
-        {
-          "id": "1793102925666-qd2txc",
-          "type": "BUY",
-          "symbol": "AAPL",
-          "quantity": 14,
-          "price": 331.34,
-          "total": 4638.759999999999,
-          "date": "2026-09-15"
-        },
-        {
-          "id": "1793102925666-xf4lzy",
-          "type": "BUY",
-          "symbol": "NFLX",
-          "quantity": 12,
-          "price": 80.32,
-          "total": 963.8399999999999,
-          "date": "2026-09-14"
-        }
-      ],
-      "watchlist": []
-=======
           "date": "2026-10-27T12:06:23.091Z"
         },
         {
@@ -208,10 +185,221 @@
           "date": "2026-10-27T12:05:59.950Z"
         }
       ],
+      "watchlist": []
+    },
+    {
+      "id": "demo@papertrader.com",
+      "balance": 41772.77,
+      "holdings": {
+        "AMZN": {
+          "quantity": 9,
+          "avgBuyPrice": 253.54,
+          "buyDate": "2026-09-14",
+          "name": "Amazon"
+        },
+        "AAPL": {
+          "quantity": 15,
+          "avgBuyPrice": 332.1726666666666,
+          "buyDate": "2026-09-15",
+          "name": "Apple"
+        },
+        "NFLX": {
+          "quantity": 12,
+          "avgBuyPrice": 80.32,
+          "buyDate": "2026-09-14",
+          "name": "Netflix"
+        }
+      },
+      "transactions": [
+        {
+          "id": "1793270428081-6wrepu",
+          "type": "SELL",
+          "symbol": "AMZN",
+          "quantity": 1,
+          "price": 254.6,
+          "total": 254.6,
+          "date": "2026-10-29T10:40:28.081Z"
+        },
+        {
+          "id": "1793270404468-dfv3lj",
+          "type": "BUY",
+          "symbol": "AAPL",
+          "quantity": 1,
+          "price": 343.83,
+          "total": 343.83,
+          "date": "2026-10-29T10:40:04.468Z"
+        },
+        {
+          "id": "1793268197173-zo1bk9",
+          "type": "BUY",
+          "symbol": "AMZN",
+          "quantity": 10,
+          "price": 253.54,
+          "total": 2535.4,
+          "date": "2026-09-14"
+        },
+        {
+          "id": "1793268197173-eegq81",
+          "type": "BUY",
+          "symbol": "AAPL",
+          "quantity": 14,
+          "price": 331.34,
+          "total": 4638.759999999999,
+          "date": "2026-09-15"
+        },
+        {
+          "id": "1793268197173-no6oyx",
+          "type": "BUY",
+          "symbol": "NFLX",
+          "quantity": 12,
+          "price": 80.32,
+          "total": 963.8399999999999,
+          "date": "2026-09-14"
+        }
+      ],
+      "watchlist": []
+    },
+    {
+      "id": "hunar12@gmail.com",
+      "balance": 42243.960000000014,
+      "holdings": {
+        "AAPL": {
+          "quantity": 3,
+          "avgBuyPrice": 338.65,
+          "buyDate": "2026-12-13"
+        },
+        "MSFT": {
+          "quantity": 4,
+          "avgBuyPrice": 439.91,
+          "buyDate": "2026-12-13"
+        },
+        "GOOGL": {
+          "quantity": 7,
+          "avgBuyPrice": 268.85,
+          "buyDate": "2026-12-13"
+        },
+        "AMZN": {
+          "quantity": 4,
+          "avgBuyPrice": 252.39,
+          "buyDate": "2026-12-13"
+        },
+        "NFLX": {
+          "quantity": 6,
+          "avgBuyPrice": 61.89,
+          "buyDate": "2026-12-13"
+        },
+        "V": {
+          "quantity": 4,
+          "avgBuyPrice": 429.4,
+          "buyDate": "2026-12-13"
+        }
+      },
+      "transactions": [
+        {
+          "id": "1797179062079-u0rnfa",
+          "type": "SELL",
+          "symbol": "AMZN",
+          "quantity": 1,
+          "price": 252.39,
+          "total": 252.39,
+          "date": "2026-12-13T16:24:22.079Z"
+        },
+        {
+          "id": "1797179044500-xh5xx8",
+          "type": "SELL",
+          "symbol": "MSFT",
+          "quantity": 1,
+          "price": 439.91,
+          "total": 439.91,
+          "date": "2026-12-13T16:24:04.500Z"
+        },
+        {
+          "id": "1797179038299-5w0ltw",
+          "type": "SELL",
+          "symbol": "AAPL",
+          "quantity": 1,
+          "price": 338.65,
+          "total": 338.65,
+          "date": "2026-12-13T16:23:58.299Z"
+        },
+        {
+          "id": "1797179032170-97bhxk",
+          "type": "SELL",
+          "symbol": "V",
+          "quantity": 1,
+          "price": 429.4,
+          "total": 429.4,
+          "date": "2026-12-13T16:23:52.170Z"
+        },
+        {
+          "id": "1797178739036-p8c8ep",
+          "type": "BUY",
+          "symbol": "V",
+          "quantity": 5,
+          "price": 429.4,
+          "total": 2147,
+          "date": "2026-12-13T16:18:59.036Z"
+        },
+        {
+          "id": "1797178715017-bx4knu",
+          "type": "BUY",
+          "symbol": "NFLX",
+          "quantity": 6,
+          "price": 61.89,
+          "total": 371.34000000000003,
+          "date": "2026-12-13T16:18:35.017Z"
+        },
+        {
+          "id": "1797173553816-990faa",
+          "type": "BUY",
+          "symbol": "AMZN",
+          "quantity": 5,
+          "price": 252.39,
+          "total": 1261.9499999999998,
+          "date": "2026-12-13T14:52:33.816Z"
+        },
+        {
+          "id": "1797173424763-5oezd9",
+          "type": "BUY",
+          "symbol": "AAPL",
+          "quantity": 3,
+          "price": 338.65,
+          "total": 1015.9499999999999,
+          "date": "2026-12-13T14:50:24.763Z"
+        },
+        {
+          "id": "1797173413236-niegij",
+          "type": "BUY",
+          "symbol": "GOOGL",
+          "quantity": 7,
+          "price": 268.85,
+          "total": 1881.9500000000003,
+          "date": "2026-12-13T14:50:13.236Z"
+        },
+        {
+          "id": "1797173397818-6zfq06",
+          "type": "BUY",
+          "symbol": "MSFT",
+          "quantity": 5,
+          "price": 439.91,
+          "total": 2199.55,
+          "date": "2026-12-13T14:49:57.818Z"
+        },
+        {
+          "id": "1797173381619-zqmgkd",
+          "type": "BUY",
+          "symbol": "AAPL",
+          "quantity": 1,
+          "price": 338.65,
+          "total": 338.65,
+          "date": "2026-12-13T14:49:41.619Z"
+        }
+      ],
       "watchlist": [
-        "AMZN"
+        "AAPL",
+        "AMZN",
+        "NFLX"
       ]
->>>>>>> 2ef0206a3b5e4da9b7a2a5a3aff2880aacd0c125
     }
   ]
 }
