@@ -35,26 +35,9 @@ const validateLogin = (v) => {
     return e;
 };
 
-const getUsers = () => JSON.parse(localStorage.getItem("users") || "[]");
-const saveUsers = (users) => localStorage.setItem("users", JSON.stringify(users));
-
-const getSavedBalance = (email) => {
-    try {
-        const raw = localStorage.getItem(`paperTrader:data:${email}`);
-        if (!raw) return null;
-        const balance = JSON.parse(raw).balance;
-        return typeof balance === "number" ? balance : null;
-    } catch {
-        return null;
-    }
-};
-
-const formatMoney = (n) =>
-    `$${Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
 const emptySignup = { name: "", age: "", phone: "", email: "", password: "", confirmPassword: "" };
 
-// URL mein ?mode=signup ho to Sign Up tab, warna Log In tab
+// If the URL has ?mode=signup, open the Sign Up tab. Otherwise open Log In.
 const modeFromUrl = (search) =>
     new URLSearchParams(search).get("mode") === "signup" ? "signup" : "login";
 
@@ -71,6 +54,7 @@ function Login({ onLogin }) {
 
     const redirectTo = location.state?.from?.pathname || "/market";
 
+    // Switch tabs when the URL changes, even if the user is already on /login
     useEffect(() => {
         setMode(modeFromUrl(location.search));
         setErrors({});
@@ -93,6 +77,7 @@ function Login({ onLogin }) {
         setFormError("");
     };
 
+    // Loads the user's trading data, then shows a welcome toast and redirects.
     const completeLogin = async (user, isNewUser = false) => {
         try {
             await onLogin({
@@ -102,8 +87,9 @@ function Login({ onLogin }) {
                 holdings: user.holdings ?? [],
                 isDemo: user.isDemo ?? false,
             });
-        } catch {
-            showToast("Server se connect nahi ho paya. json-server chalu hai?", "error");
+        } catch (err) {
+            console.error("Loading account data failed:", err);
+            showToast(`Couldn't load your account data (${err.message}).`, "error");
             return;
         }
 
@@ -123,23 +109,40 @@ function Login({ onLogin }) {
         setErrors(found);
         if (Object.keys(found).length > 0) return;
 
+        // 1. Check that the email and phone are not already registered
+        let taken;
         try {
             const byEmail = await api.get(`/users?email=${encodeURIComponent(signup.email)}`);
             const byPhone = await api.get(`/users?phone=${signup.phone}`);
-            if (byEmail.length || byPhone.length) {
-                showToast("An account with this email or phone already exists. Please log in.", "error");
-                switchMode("login");
-                return;
-            }
-            const newUser = {
-                name: signup.name.trim(), age: signup.age, phone: signup.phone,
-                email: signup.email, password: signup.password,
-            };
-            await api.post("/users", newUser);
-            await completeLogin(newUser, true);
-        } catch {
-            showToast("Couldn't connect to the server. Please make sure json-server is running.", "error");
+            taken = byEmail.length > 0 || byPhone.length > 0;
+        } catch (err) {
+            console.error("Checking existing users failed:", err);
+            showToast(`Couldn't check existing accounts (${err.message}).`, "error");
+            return;
         }
+
+        if (taken) {
+            showToast("An account with this email or phone already exists. Please log in.", "error");
+            switchMode("login");
+            return;
+        }
+
+        // 2. Create the account
+        const newUser = {
+            name: signup.name.trim(), age: signup.age, phone: signup.phone,
+            email: signup.email, password: signup.password,
+        };
+
+        try {
+            await api.post("/users", newUser);
+        } catch (err) {
+            console.error("Creating account failed:", err);
+            showToast(`Couldn't create your account (${err.message}).`, "error");
+            return;
+        }
+
+        // 3. Log the new user in
+        await completeLogin(newUser, true);
     };
 
     const handleLoginSubmit = async (e) => {
@@ -149,20 +152,26 @@ function Login({ onLogin }) {
         setFormError("");
         if (Object.keys(found).length > 0) return;
 
+        // 1. Look up the account
+        let users;
         try {
             const field = login.id.includes("@") ? "email" : "phone";
-            const users = await api.get(`/users?${field}=${encodeURIComponent(login.id)}`);
-            const matched = users.find((u) => u.password === login.password);
-            if (!matched) {
-                setFormError("No account found with these details, or the password is incorrect.");
-                return;
-            }
-            await completeLogin(matched);
+            users = await api.get(`/users?${field}=${encodeURIComponent(login.id)}`);
         } catch (err) {
-            console.error("LOGIN ERROR:", err);
-            showToast("Couldn't connect to the server. Please make sure json-server is running.", "error");
+            console.error("Looking up user failed:", err);
+            showToast(`Couldn't look up your account (${err.message}).`, "error");
             return;
         }
+
+        // 2. Check the password
+        const matched = users.find((u) => u.password === login.password);
+        if (!matched) {
+            setFormError("No account found with these details, or the password is incorrect.");
+            return;
+        }
+
+        // 3. Log in
+        await completeLogin(matched);
     };
 
     return (

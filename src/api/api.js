@@ -1,12 +1,20 @@
 const BASE = "http://localhost:3001";
 
 async function request(path, options = {}) {
-  const res = await fetch(BASE + path, {
-    headers: { "Content-Type": "application/json" },
-    ...options,
-  });
+  let res;
+  try {
+    res = await fetch(BASE + path, {
+      headers: { "Content-Type": "application/json" },
+      ...options,
+    });
+  } catch {
+    const err = new Error(`cannot reach ${BASE}`);
+    err.status = 0;
+    throw err;
+  }
+
   if (!res.ok) {
-    const err = new Error(`API error ${res.status}`);
+    const err = new Error(`server replied ${res.status} for ${path}`);
     err.status = res.status;
     throw err;
   }
