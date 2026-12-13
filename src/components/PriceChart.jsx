@@ -18,7 +18,7 @@ export default function PriceChart({ data, live = true }) {
     const ys = data.map((v) => PAD + (1 - (v - min) / span) * (H - PAD * 2));
 
     const line = data.map((_, i) => `${xs[i].toFixed(1)},${ys[i].toFixed(1)}`).join(" ");
-    const baseY = ys[0]; // pehle point ka level (dashed baseline)
+    const baseY = ys[0];
 
     const isUp = data[n - 1] >= data[0];
     const dir = isUp ? "up" : "down";
@@ -26,7 +26,7 @@ export default function PriceChart({ data, live = true }) {
     const activeIdx = hoverIdx ?? n - 1;
     const leftPct = (xs[activeIdx] / W) * 100;
     const topPct = (ys[activeIdx] / H) * 100;
-    const tipLeft = Math.min(92, Math.max(8, leftPct)); // tooltip edge se bahar na jaye
+    const tipLeft = Math.min(92, Math.max(8, leftPct));
 
     const pickIndex = (clientX, el) => {
         const rect = el.getBoundingClientRect();

@@ -31,10 +31,10 @@ const sectors = {
 };
 
 const CACHE_KEY = "stocksUS";
-const CACHE_TTL_MS = 60 * 1000; 
+const CACHE_TTL_MS = 60 * 1000;
 
 let stocksPromise = null;
-let forceFailNext = false; // demo-only flag, hidden shortcut se toggle hota hai
+let forceFailNext = false;
 
 export function simulateFetchFailure() {
   forceFailNext = true;
@@ -84,14 +84,11 @@ async function fetchLiveStocks() {
       previousclose: data.pc
     });
   }
-       // Kuch stocks fail hon (rate limit) to bhi jo mile wo dikhao.
-  // Bilkul kuch na mile tabhi error do.
   if (stocks.length === 0) {
     throw new Error("No stock data received (check API key / rate limit)");
   }
   return stocks;
   
-   
 }
 
 export async function getStocks() {
@@ -150,8 +147,6 @@ export async function getStocks() {
   return stocksPromise;
 }
 
-// Cache bypass karke fresh data (polling ke liye).
-// Fail ho to null deta hai, taaki purana chart/data na toote.
 export async function refreshStocks() {
   try {
     const stocks = await fetchLiveStocks();

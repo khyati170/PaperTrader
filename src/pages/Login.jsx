@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { demoAccount } from "../data/demoAccount";
 import { useToast } from "../context/ToastContext";
 import FormField from "../components/FormField";
+import { api } from "../api/api";
 
 const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -34,26 +35,9 @@ const validateLogin = (v) => {
     return e;
 };
 
-const getUsers = () => JSON.parse(localStorage.getItem("users") || "[]");
-const saveUsers = (users) => localStorage.setItem("users", JSON.stringify(users));
-
-const getSavedBalance = (email) => {
-    try {
-        const raw = localStorage.getItem(`paperTrader:data:${email}`);
-        if (!raw) return null;
-        const balance = JSON.parse(raw).balance;
-        return typeof balance === "number" ? balance : null;
-    } catch {
-        return null;
-    }
-};
-
-const formatMoney = (n) =>
-    `$${Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
 const emptySignup = { name: "", age: "", phone: "", email: "", password: "", confirmPassword: "" };
 
-// URL mein ?mode=signup ho to Sign Up tab, warna Log In tab
+// If the URL has ?mode=signup, open the Sign Up tab. Otherwise open Log In.
 const modeFromUrl = (search) =>
     new URLSearchParams(search).get("mode") === "signup" ? "signup" : "login";
 
@@ -70,7 +54,7 @@ function Login({ onLogin }) {
 
     const redirectTo = location.state?.from?.pathname || "/market";
 
-    // Agar user pehle se /login par ho aur link dobara dabaye, tab bhi tab badal jaye
+    // Switch tabs when the URL changes, even if the user is already on /login
     useEffect(() => {
         setMode(modeFromUrl(location.search));
         setErrors({});
@@ -93,69 +77,101 @@ function Login({ onLogin }) {
         setFormError("");
     };
 
-    const completeLogin = (user, isNewUser = false) => {
-        const saved = isNewUser ? null : getSavedBalance(user.email);
-
-        onLogin({
-            name: user.name,
-            email: user.email,
-            balance: user.balance ?? 50000,
-            holdings: user.holdings ?? [],
-            isDemo: user.isDemo ?? false,
-        });
-
-        let message;
-        if (isNewUser) {
-            message = `Welcome, ${user.name}! $50,000 virtual cash has been added to your wallet.`;
-        } else if (saved !== null) {
-            message = `You are successfully logged in, ${user.name}! Your wallet balance is ${formatMoney(saved)}.`;
-        } else if (user.isDemo) {
-            message = `Welcome, ${user.name}! Your demo portfolio is ready.`;
-        } else {
-            message = `You are successfully logged in, ${user.name}!`;
+    // Loads the user's trading data, then shows a welcome toast and redirects.
+    const completeLogin = async (user, isNewUser = false) => {
+        try {
+            await onLogin({
+                name: user.name,
+                email: user.email,
+                balance: user.balance ?? 50000,
+                holdings: user.holdings ?? [],
+                isDemo: user.isDemo ?? false,
+            });
+        } catch (err) {
+            console.error("Loading account data failed:", err);
+            showToast(`Couldn't load your account data (${err.message}).`, "error");
+            return;
         }
+
+        const message = isNewUser
+            ? `Welcome, ${user.name}! $50,000 virtual cash has been added to your wallet.`
+            : user.isDemo
+                ? `Welcome, ${user.name}! Your demo portfolio is ready.`
+                : `You are successfully logged in, ${user.name}!`;
 
         showToast(message, "success");
         navigate(redirectTo, { replace: true });
     };
 
-    const handleSignup = (e) => {
+    const handleSignup = async (e) => {
         e.preventDefault();
         const found = validateSignup(signup);
         setErrors(found);
         if (Object.keys(found).length > 0) return;
 
-        const users = getUsers();
-        const exists = users.some((u) => u.email === signup.email || u.phone === signup.phone);
-        if (exists) {
+        // 1. Check that the email and phone are not already registered
+        let taken;
+        try {
+            const byEmail = await api.get(`/users?email=${encodeURIComponent(signup.email)}`);
+            const byPhone = await api.get(`/users?phone=${signup.phone}`);
+            taken = byEmail.length > 0 || byPhone.length > 0;
+        } catch (err) {
+            console.error("Checking existing users failed:", err);
+            showToast(`Couldn't check existing accounts (${err.message}).`, "error");
+            return;
+        }
+
+        if (taken) {
             showToast("An account with this email or phone already exists. Please log in.", "error");
             switchMode("login");
             return;
         }
 
+        // 2. Create the account
         const newUser = {
             name: signup.name.trim(), age: signup.age, phone: signup.phone,
             email: signup.email, password: signup.password,
         };
-        saveUsers([...users, newUser]);
-        completeLogin(newUser, true);
+
+        try {
+            await api.post("/users", newUser);
+        } catch (err) {
+            console.error("Creating account failed:", err);
+            showToast(`Couldn't create your account (${err.message}).`, "error");
+            return;
+        }
+
+        // 3. Log the new user in
+        await completeLogin(newUser, true);
     };
 
-    const handleLoginSubmit = (e) => {
+    const handleLoginSubmit = async (e) => {
         e.preventDefault();
         const found = validateLogin(login);
         setErrors(found);
         setFormError("");
         if (Object.keys(found).length > 0) return;
 
-        const matched = getUsers().find(
-            (u) => (u.email === login.id || u.phone === login.id) && u.password === login.password
-        );
+        // 1. Look up the account
+        let users;
+        try {
+            const field = login.id.includes("@") ? "email" : "phone";
+            users = await api.get(`/users?${field}=${encodeURIComponent(login.id)}`);
+        } catch (err) {
+            console.error("Looking up user failed:", err);
+            showToast(`Couldn't look up your account (${err.message}).`, "error");
+            return;
+        }
+
+        // 2. Check the password
+        const matched = users.find((u) => u.password === login.password);
         if (!matched) {
             setFormError("No account found with these details, or the password is incorrect.");
             return;
         }
-        completeLogin(matched);
+
+        // 3. Log in
+        await completeLogin(matched);
     };
 
     return (

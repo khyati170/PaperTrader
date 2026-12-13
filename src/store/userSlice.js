@@ -15,15 +15,12 @@ function readSession() {
   }
 }
 
-// ---------- Thunks (server se baat) ----------
-
-// Login ya refresh par: server se user ka data lao, na mile toh naya banao
 export const loadUserData = createAsyncThunk("user/load", async (userData) => {
   let saved = null;
   try {
     saved = await api.get(`/userData/${encodeURIComponent(userData.email)}`);
   } catch (err) {
-    if (err.status !== 404) throw err; // 404 = naya user, baaki errors = server problem
+    if (err.status !== 404) throw err;
   }
 
   let data;
@@ -35,7 +32,6 @@ export const loadUserData = createAsyncThunk("user/load", async (userData) => {
       watchlist: saved.watchlist,
     };
   } else {
-    // pehli baar: wahi seeding jo pehle handleLogin mein thi
     const formattedHoldings = {};
     (userData.holdings || []).forEach((stock) => {
       formattedHoldings[stock.symbol] = {
@@ -60,7 +56,7 @@ export const loadUserData = createAsyncThunk("user/load", async (userData) => {
       transactions: seededTransactions,
       watchlist: [],
     };
-    
+
   }
 
   const sessionUser = {
@@ -74,59 +70,25 @@ export const loadUserData = createAsyncThunk("user/load", async (userData) => {
   return { user: sessionUser, data };
 });
 
-// State badalne par poora data json-server mein save
-// export const saveUserData = createAsyncThunk("user/save", async (_, { getState }) => {
-//   const { user, balance, holdings, transactions, watchlist } = getState().user;
-//   const body = { id: user.email, balance, holdings, transactions, watchlist };
-//   try {
-//     await api.put(`/userData/${encodeURIComponent(user.email)}`, body);
-//   } catch (err) {
-//     if (err.status === 404) await api.post("/userData", body); // pehli baar create
-//     else throw err;
-//   }
-// });
+
 export const saveUserData = createAsyncThunk(
   "user/save",
   async (_, { getState }) => {
     const { user, balance, holdings, transactions, watchlist } =
       getState().user;
 
-    console.log("SAVE CALLED:", {
-      user,
-      balance,
-      holdings,
-      transactions,
-      watchlist,
-    });
-
-    const body = {
-      id: user.email,
-      balance,
-      holdings,
-      transactions,
-      watchlist,
-    };
-
-    console.log("SENDING TO SERVER:", body);
+    const body = { id: user.email, balance, holdings, transactions, watchlist };
+    const path = `/userData/${encodeURIComponent(user.email)}`;
 
     try {
-      const result = await api.put(
-        `/userData/${encodeURIComponent(user.email)}`,
-        body
-      );
-
-      console.log("PUT SUCCESS:", result);
-      return result;
+      return await api.put(path, body);
     } catch (err) {
-      console.log("PUT FAILED:", err.status);
-
-      if (err.status === 404) {
-        const result = await api.post("/userData", body);
-        console.log("POST SUCCESS:", result);
-        return result;
+      if (err.status !== 404) throw err;
+      try {
+        return await api.post("/userData", body);
+      } catch {
+        return await api.put(path, body);
       }
-
-      throw err;
     }
   }
 );
@@ -141,7 +103,7 @@ const initialState = {
   holdings: {},
   transactions: [],
   watchlist: [],
-  status: initialSession ? "loading" : "idle", // idle | loading | ready | error
+  status: initialSession ? "loading" : "idle",
 };
 
 const userSlice = createSlice({
@@ -161,7 +123,6 @@ const userSlice = createSlice({
     },
 
     applyBuy: {
-      // id aur date reducer ke bahar bante hain, kyunki reducer pure hona chahiye
       prepare: (symbol, price, quantity) => ({
         payload: { symbol, price, quantity, id: makeId(), isoDate: new Date().toISOString() },
       }),

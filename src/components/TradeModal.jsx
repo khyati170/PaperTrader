@@ -16,7 +16,6 @@ function TradeModal({
     const [quantity, setQuantity] = useState("");
     const [error, setError] = useState("");
 
-    // Har baar modal khulne par form reset
     useEffect(() => {
         if (isOpen) {
             setQuantity("");
@@ -24,7 +23,7 @@ function TradeModal({
         }
     }, [isOpen, mode, stock?.symbol]);
 
-    // Escape dabane par band
+    
     useEffect(() => {
         if (!isOpen) return;
         const onKey = (e) => { if (e.key === "Escape") onCancel(); };
@@ -45,7 +44,6 @@ function TradeModal({
     const halfOwned = Math.max(1, Math.floor(ownedShares / 2));
 
     const updateQuantity = (value) => {
-        // sirf digits, max 6 digits (negative, ., e type hi nahi honge)
         setQuantity(value.replace(/\D/g, "").slice(0, 6));
         setError("");
     };

@@ -10,7 +10,7 @@
 }
 
 :root,
-[data-theme="light"] {                 
+[data-theme="light"] {
   --color-bg: #F3F8F4;
   --color-bg-alt: #E4EFE7;
   --color-heading: #0F1F17;
@@ -27,8 +27,10 @@
   --navbar-shadow: rgba(15, 31, 23, 0.08);
   --accent-glow: rgba(26, 127, 55, 0.25);
   --gain-soft: rgba(11, 122, 67, 0.07);
+  --color-highlight: #097517;
+  --color-highlight-fill: #2EA043;
 }
-[data-theme="dark"] {                  
+[data-theme="dark"] {
   --color-bg: #0D1117;
   --color-bg-alt: #161B22;
   --color-heading: #E6EDF3;

@@ -57,14 +57,11 @@ function App() {
 
   const isAuthenticated = user !== null;
 
-  // Refresh par: session mila hai toh server se uska data lao
   useEffect(() => {
     if (user) dispatch(loadUserData(user));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Data badle toh json-server mein save (load hone se pehle nahi)
- useEffect(() => {
+useEffect(() => {
   if (!user || status !== "ready") return;
 
   dispatch(saveUserData());
@@ -79,7 +76,7 @@ function App() {
 
   // LOGIN
   const handleLogin = (userData) => {
-    dispatch(loadUserData(userData));
+    dispatch(loadUserData(userData)).unwrap();
   };
 
   // LOGOUT

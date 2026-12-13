@@ -20,6 +20,7 @@ const [errors, setErrors] = useState([]);
 const [selectedSymbol, setSelectedSymbol] = useState("ALL");
 const [loading, setLoading] = useState(false);
 const [error, setError] = useState("");
+const [refreshKey, setRefreshKey] = useState(0);
 
 const symbols = useMemo(
 () =>
@@ -72,7 +73,7 @@ return () => {
 };
 
 
-}, [symbols]);
+}, [symbols, refreshKey]);
 
 const filteredNews = useMemo(() => {
 const filtered =
@@ -119,9 +120,7 @@ return ( <main className="news-page"> <header className="news-header"> <p classN
 
     <button
       className="news-refresh"
-      onClick={() => {
-        window.location.reload();
-      }}
+      onClick={() => setRefreshKey((k) => k + 1)}
       disabled={loading}
     >
       {loading ? "Loading..." : "↻ Refresh"}
@@ -156,7 +155,7 @@ return ( <main className="news-page"> <header className="news-header"> <p classN
   {error && (
     <div className="news-error" role="alert">
       <p>{error}</p>
-      <button onClick={() => window.location.reload()}>
+      <button onClick={() => setRefreshKey((k) => k + 1)}>
         Try Again
       </button>
     </div>

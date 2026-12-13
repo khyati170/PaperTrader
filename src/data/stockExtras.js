@@ -31,7 +31,6 @@ function writeCache(key, data) {
             JSON.stringify({ data, savedAt: Date.now() })
         );
     } catch {
-        // storage full ya blocked: koi dikkat nahi, bas cache nahi hoga
     }
 }
 
@@ -39,7 +38,6 @@ const isEmpty = (d) =>
     d == null ||
     (Array.isArray(d) ? d.length === 0 : typeof d === "object" && Object.keys(d).length === 0);
 
-// Cache pehle, warna API. Fail ho to null (page nahi toot-ta).
 async function cachedGet(cacheKey, path, ttl) {
     const cached = readCache(cacheKey, ttl);
     if (cached) return cached;
@@ -60,7 +58,6 @@ async function cachedGet(cacheKey, path, ttl) {
     }
 }
 
-// Sirf ek symbol ka fresh price (chart polling ke liye, 1 call)
 export async function getQuote(symbol) {
     try {
         const res = await fetch(`${BASE}/quote?symbol=${symbol}&token=${API_KEY}`);
@@ -120,13 +117,11 @@ export async function getRatings(symbol) {
     };
 }
 
-// Similar stocks ke symbols
 export async function getPeers(symbol) {
     const data = await cachedGet(`peers:${symbol}`, `/stock/peers?symbol=${symbol}`, TTL.peers);
     return Array.isArray(data) ? data.filter((s) => s !== symbol) : null;
 }
 
-// Pichle 7 din ki 5 latest headlines
 export async function getNews(symbol) {
     const to = new Date();
     const from = new Date(Date.now() - 7 * DAY);
@@ -149,6 +144,6 @@ export async function getNews(symbol) {
             source: n.source,
             url: n.url,
             image: n.image || "",
-            datetime: n.datetime, // unix seconds
+            datetime: n.datetime,
         }));
 }
