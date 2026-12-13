@@ -1455,3 +1455,125 @@ a {
     font-size: 0.95rem;
   }
 }
+
+
+
+/* =====================================================
+   HOME PAGE - fresh touches
+   ===================================================== */
+
+/* Sections fade up as you scroll (class added by useReveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero: soft dotted texture + glow so the flat green feels less empty */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-image:
+    radial-gradient(
+      ellipse 55% 60% at 80% 40%,
+      color-mix(in srgb, var(--color-accent) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      color-mix(in srgb, var(--color-accent) 18%, transparent) 1px,
+      transparent 1.5px
+    );
+  background-size: auto, 26px 26px;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* "Risk nothing." gets a highlighter underline */
+.hero-title span {
+  display: inline-block;
+  background-image: linear-gradient(
+    transparent 66%,
+    color-mix(in srgb, var(--color-accent) 28%, transparent) 66%
+  );
+}
+
+/* Stat strip: thin dividers between the four stats */
+.hero-stat {
+  padding-left: 24px;
+  border-left: 1px solid var(--color-border);
+}
+
+.hero-stat:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+/* How it works: numbered badges joined by a line */
+.steps-grid {
+  position: relative;
+}
+
+.step {
+  position: relative;
+  border-top: none;
+  padding: 0 20px 0 0;
+  transition: transform 0.2s ease;
+}
+
+.step:hover {
+  transform: translateY(-4px);
+}
+
+.step-number {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 1;
+}
+
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 56px;
+  right: 12px;
+  border-top: 2px dashed var(--color-border);
+}
+
+@media (max-width: 800px) {
+  .hero-stat {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .step:not(:last-child)::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .step:hover {
+    transform: none;
+  }
+}

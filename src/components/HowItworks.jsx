@@ -18,7 +18,7 @@ const steps = [
 
 function HowItworks() {
     return (
-        <section className="how-it-works">
+        <section className="how-it-works" data-reveal>
             <p className="how-eyebrow">How It Works</p>
 
             <h2 className="how-title">Start in three steps</h2>
@@ -41,4 +41,3 @@ function HowItworks() {
 }
 
 export default HowItworks;
-
