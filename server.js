@@ -128,8 +128,10 @@ app.use("/users", (req, res) => {
 // Other JSON Server routes, including userData.
 app.use(router);
 
+const PORT = process.env.PORT || 3001;
+
 migratePasswords().then(() => {
-    app.listen(3001, () => {
-        console.log("Secure backend running on port 3001");
+    app.listen(PORT, "0.0.0.0", () => {
+        console.log(`Secure backend running on port ${PORT}`);
     });
 });

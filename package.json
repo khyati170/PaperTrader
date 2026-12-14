@@ -3,14 +3,14 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
- "scripts": {
+  "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "server": "node server.js",
     "dev:all": "concurrently \"npm run server\" \"npm run dev\""
-},
+  },
   "dependencies": {
     "@reduxjs/toolkit": "^2.13.0",
     "bcryptjs": "^3.0.3",
