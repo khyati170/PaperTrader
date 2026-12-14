@@ -2,7 +2,7 @@ import jsonServer from "json-server";
 import bcrypt from "bcryptjs";
 
 const app = jsonServer.create();
-const router = jsonServer.router("db.json");
+const router = jsonServer.router("src/db.json");
 
 app.use(jsonServer.defaults());
 app.use(jsonServer.bodyParser);
