@@ -1,7 +1,10 @@
-const BASE = "http://localhost:3001";
+const BASE = (
+  import.meta.env.VITE_API_URL || "http://localhost:3001"
+).replace(/\/$/, "");
 
 async function request(path, options = {}) {
   let res;
+
   try {
     res = await fetch(BASE + path, {
       headers: { "Content-Type": "application/json" },
@@ -18,11 +21,14 @@ async function request(path, options = {}) {
     err.status = res.status;
     throw err;
   }
+
   return res.json();
 }
 
 export const api = {
   get: (p) => request(p),
-  post: (p, body) => request(p, { method: "POST", body: JSON.stringify(body) }),
-  put: (p, body) => request(p, { method: "PUT", body: JSON.stringify(body) }),
+  post: (p, body) =>
+    request(p, { method: "POST", body: JSON.stringify(body) }),
+  put: (p, body) =>
+    request(p, { method: "PUT", body: JSON.stringify(body) }),
 };
