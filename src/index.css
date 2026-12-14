@@ -1579,3 +1579,80 @@ a {
     transform: none;
   }
 }
+
+/* =====================================
+   GLOBAL RESPONSIVE FIXES
+===================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: clip;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    margin: 0;
+    overflow-x: clip;
+}
+
+#root {
+    width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+main,
+section,
+article,
+.container {
+    min-width: 0;
+}
+
+button,
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+/* Prevent grid and flex overflow */
+
+.grid,
+.flex,
+[class*="grid"],
+[class*="container"] {
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .portfolio-page,
+    .news-page {
+        padding: 24px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .portfolio-page,
+    .news-page {
+        padding: 20px 12px;
+    }
+}
