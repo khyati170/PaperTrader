@@ -103,76 +103,50 @@ function Login({ onLogin }) {
         navigate(redirectTo, { replace: true });
     };
 
+   
     const handleSignup = async (e) => {
-        e.preventDefault();
-        const found = validateSignup(signup);
-        setErrors(found);
-        if (Object.keys(found).length > 0) return;
+    e.preventDefault();
+    const found = validateSignup(signup);
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
 
-        // 1. Check that the email and phone are not already registered
-        let taken;
-        try {
-            const byEmail = await api.get(`/users?email=${encodeURIComponent(signup.email)}`);
-            const byPhone = await api.get(`/users?phone=${signup.phone}`);
-            taken = byEmail.length > 0 || byPhone.length > 0;
-        } catch (err) {
-            console.error("Checking existing users failed:", err);
-            showToast(`Couldn't check existing accounts (${err.message}).`, "error");
-            return;
-        }
+    try {
+        const response = await api.post("/auth/register", {
+            name: signup.name.trim(),
+            age: signup.age,
+            phone: signup.phone,
+            email: signup.email,
+            password: signup.password
+        });
 
-        if (taken) {
-            showToast("An account with this email or phone already exists. Please log in.", "error");
-            switchMode("login");
-            return;
-        }
+        await completeLogin(response.user, true);
 
-        // 2. Create the account
-        const newUser = {
-            name: signup.name.trim(), age: signup.age, phone: signup.phone,
-            email: signup.email, password: signup.password,
-        };
-
-        try {
-            await api.post("/users", newUser);
-        } catch (err) {
-            console.error("Creating account failed:", err);
-            showToast(`Couldn't create your account (${err.message}).`, "error");
-            return;
-        }
-
-        // 3. Log the new user in
-        await completeLogin(newUser, true);
-    };
-
+    } catch (err) {
+        console.error("Registration failed:", err);
+        showToast(`Couldn't create your account (${err.message}).`, "error");
+    }
+};
     const handleLoginSubmit = async (e) => {
-        e.preventDefault();
-        const found = validateLogin(login);
-        setErrors(found);
-        setFormError("");
-        if (Object.keys(found).length > 0) return;
+    e.preventDefault();
+    const found = validateLogin(login);
+    setErrors(found);
+    setFormError("");
 
-        // 1. Look up the account
-        let users;
-        try {
-            const field = login.id.includes("@") ? "email" : "phone";
-            users = await api.get(`/users?${field}=${encodeURIComponent(login.id)}`);
-        } catch (err) {
-            console.error("Looking up user failed:", err);
-            showToast(`Couldn't look up your account (${err.message}).`, "error");
-            return;
-        }
+    if (Object.keys(found).length > 0) return;
 
-        // 2. Check the password
-        const matched = users.find((u) => u.password === login.password);
-        if (!matched) {
-            setFormError("No account found with these details, or the password is incorrect.");
-            return;
-        }
+    try {
+        const response = await api.post("/auth/login", {
+            id: login.id,
+            password: login.password
+        });
 
-        // 3. Log in
-        await completeLogin(matched);
-    };
+        await completeLogin(response.user);
+
+    } catch (err) {
+        console.error("Login failed:", err);
+        setFormError("Invalid email/phone or password.");
+    }
+};
 
     return (
         <div className="auth-page">
