@@ -1626,3 +1626,71 @@ input.input-error,
 .trade-modal-box .modal-actions button {
     width: auto;
 }
+
+/* STOCK DETAIL RESPONSIVENESS */
+
+.stock-detail {
+    width: 100%;
+    min-width: 0;
+}
+
+.stock-header {
+    min-width: 0;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.trade-panel {
+    min-width: 0;
+}
+
+.fundamentals {
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.fundamentals table {
+    min-width: 300px;
+}
+
+@media (max-width: 768px) {
+    .stock-detail {
+        padding: 24px 16px 40px;
+    }
+
+    .stock-header {
+        padding: 22px;
+        align-items: flex-start;
+    }
+
+    .trade-section {
+        flex-direction: column;
+    }
+
+    .trade-panel {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .stock-detail {
+        padding: 16px 12px 32px;
+    }
+
+    .stock-header {
+        padding: 18px;
+        flex-direction: column;
+    }
+
+    .stock-price {
+        font-size: 1.5rem;
+    }
+
+    .fundamentals {
+        padding: 18px;
+    }
+
+    .trade-panel {
+        padding: 18px;
+    }
+}
